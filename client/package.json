@@ -8,12 +8,12 @@
     "npm": ">=10.0.0"
   },
   "scripts": {
-    "dev": "vite --host",
-    "build": "vite build --mode production",
-    "build:analyze": "npm run build && npx vite-bundle-analyzer dist/stats.html",
-    "build:production": "vite build --mode production",
+    "dev": "node init && vite --host",
+    "build": "node init && vite build --mode production",
+    "build:analyze": "node init && npm run build && npx vite-bundle-analyzer dist/stats.html",
+    "build:production": "node init && vite build --mode production",
     "preview": "vite preview --host",
-    "start": "npm run dev",
+    "start": "node init && npm run dev",
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:run": "vitest run",
@@ -28,7 +28,7 @@
     "clean": "rm -rf dist node_modules/.vite",
     "analyze": "npx vite-bundle-analyzer dist/stats.html",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "node init && storybook build"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
